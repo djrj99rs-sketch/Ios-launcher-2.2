@@ -16,7 +16,7 @@ jobs:
           fi
       - name: Fix BATTERY_SERVICE error
         run: |
-          sed -i 's/\bBATTERY_SERVICE\b/android.content.Context.BATTERY_SERVICE/g' app/src/main/java/com/idroidx/launcher/MainActivity.kt
+          sed -i 's/[a-zA-Z0-9_.]*BATTERY_SERVICE/"battery"/g' app/src/main/java/com/idroidx/launcher/MainActivity.kt
       - uses: actions/setup-java@v4
         with:
           java-version: '17'
@@ -34,3 +34,4 @@ jobs:
         with:
           name: iDroidX-debug-apk
           path: app/build/outputs/apk/debug/*.apk
+          
